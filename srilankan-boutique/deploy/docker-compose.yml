@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../deploy/frontend/Dockerfile
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../deploy/backend/Dockerfile
+    ports:
+      - "8000:80"
+    environment:
+      - APP_ENV=production
+      - DB_HOST=database
+      - DB_DATABASE=sareelanka
+      - DB_USERNAME=sareelanka
+      - DB_PASSWORD=secret
+    volumes:
+      - ./backend/.env:/app/.env
+    depends_on:
+      - database
+      - redis
+    restart: unless-stopped
+
+  database:
+    image: mysql:8.0
+    environment:
+      - MYSQL_DATABASE=sareelanka
+      - MYSQL_ROOT_PASSWORD=secret
+      - MYSQL_PASSWORD=secret
+      - MYSQL_USER=sareelanka
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  db_data:

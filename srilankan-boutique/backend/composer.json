@@ -1,0 +1,37 @@
+{
+    "name": "srilankan-boutique/backend",
+    "description": "Premium Sri Lankan Boutique Fashion Ecommerce API",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "laravel/sanctum": "^3.2",
+        "spatie/laravel-medialibrary": "^10.0",
+        "spatie/laravel-permission": "^5.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/package-versions-depends": true,
+            "php-http/discovery": true,
+            "php-twig/php-twig-bundle": true,
+            "php-twig/twig-php-loader": true,
+            "php-twig/twig-extension-bundle": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
